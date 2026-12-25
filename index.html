@@ -79,6 +79,11 @@
   .btn .s{display:block;font-size:12.5px;line-height:1.5;opacity:.82;margin-top:2px}
   .btn-main{background:linear-gradient(160deg,#f7e2ac,#ecc97e);color:var(--gold-ink);box-shadow:0 12px 28px rgba(236,201,126,.25), inset 0 1px 0 rgba(255,255,255,.6)}
   .btn-alt{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .ios-tip{display:none;text-align:center}
+  .ios-tip p{margin:0 0 16px;font-size:15.5px;line-height:1.75;color:var(--muted)}
+  .ios-tip .btn{justify-content:center;text-align:center}
+  body.is-ios .ios-tip{display:block}
+  body.is-ios .btns,body.is-ios .dl .note{display:none}
   .repos{margin:16px 0 0;text-align:center;font-size:13px;color:var(--faint);line-height:2}
   .repos a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
   /* ---------- sections ---------- */
@@ -163,6 +168,13 @@
       <a class="btn btn-alt" id="btn-github" href="https://github.com/crongkun7-ai/shiyin-downloader/releases/download/v1.3.3/shiyin-music-video-downloader-v1.3.3-arm64.apk">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
         <span><span class="t">GitHub 下载</span><span class="s">官方仓库直链 · <span data-version>v1.3.3</span></span></span>
+      </a>
+    </div>
+    <div class="ios-tip" id="ios-tip">
+      <p>苹果设备无法安装安卓软件，可使用网页版解析：粘贴链接，在线解析下载，不用装软件。</p>
+      <a class="btn btn-main" id="btn-web" href="https://shiyin-web.netlify.app">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
+        <span><span class="t">打开网页版</span><span class="s">苹果设备在线解析下载</span></span>
       </a>
     </div>
     <p class="repos">
@@ -255,6 +267,11 @@
 <script>
 (function () {
   "use strict";
+  // 设备识别：苹果设备（iPhone/iPad，含 iPadOS 伪装 Mac）下载区改网页版提示；安卓/其他保持原样
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (isIOS) document.body.classList.add("is-ios");
   var FALLBACK_TAG = "v1.3.3";
   var GH_API = "https://api.github.com/repos/crongkun7-ai/shiyin-downloader/releases/latest";
   var GT_API = "https://gitee.com/api/v5/repos/crongkun7/shiyin-downloader/releases/latest";
